@@ -27,6 +27,10 @@ const sizeMap = {
 type Size = keyof typeof sizeMap | (string & {});
 export type AvatarSize = Size;
 
+const isPresetSize = (size: Size): size is keyof typeof sizeMap => {
+	return size in sizeMap;
+};
+
 const stateMap = {
 	Online: "bg-green-400",
 	Offline: "bg-neutral-300",
@@ -68,7 +72,7 @@ const Avatar = ({
 		<div
 			className={clsx(
 				"relative",
-				size in sizeMap ? sizeMap[size].wrapper : size,
+				isPresetSize(size) ? sizeMap[size].wrapper : size,
 				className,
 			)}
 		>
@@ -86,7 +90,7 @@ const Avatar = ({
 					className={clsx(
 						"absolute right-0 bottom-0 rounded-full ring ring-white",
 						stateMap[state],
-						size in sizeMap && sizeMap[size].state,
+						isPresetSize(size) && sizeMap[size].state,
 					)}
 				/>
 			)}

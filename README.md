@@ -14,7 +14,6 @@
 ├── apps/
 │   ├── backend/          # Hono API + WebSocket
 │   └── frontend/         # Preact SPA
-├── biome.json            # 代码质量配置
 └── package.json          # 工作区根配置
 ```
 
@@ -52,10 +51,8 @@ pnpm build:frontend:prod
 # 仅构建后端
 pnpm build:backend:prod
 
-# 代码检查
+# 代码检查（tsc 类型校验）
 pnpm check
-# 自动修复代码
-pnpm check:write
 ```
 
 ## 开发规范

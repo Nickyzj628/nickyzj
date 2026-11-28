@@ -37,6 +37,14 @@ type TabsContentProps = {
 
 const TabsContext = createContext<TabsContextType | undefined>(undefined);
 
+const useTabsContext = () => {
+	const context = useContext(TabsContext);
+	if (!context) {
+		throw new Error("Tabs 的子组件必须放在 <Tabs> 内部使用");
+	}
+	return context;
+};
+
 const Tabs = ({ defaultValue, className, style, children }: TabsProps) => {
 	const [value, setValue] = useState(defaultValue);
 
@@ -50,7 +58,7 @@ const Tabs = ({ defaultValue, className, style, children }: TabsProps) => {
 };
 
 Tabs.List = ({ className, children, onChange }: TabsListProps) => {
-	const { value } = useContext(TabsContext);
+	const { value } = useTabsContext();
 	useEffect(() => {
 		onChange?.(value);
 	}, [value]);
@@ -68,7 +76,7 @@ Tabs.List = ({ className, children, onChange }: TabsListProps) => {
 };
 
 Tabs.Trigger = ({ value, className, children }: TabsTriggerProps) => {
-	const { value: contextValue, setValue } = useContext(TabsContext);
+	const { value: contextValue, setValue } = useTabsContext();
 	const isActive = value === contextValue;
 
 	const onClick = () => {
@@ -98,7 +106,7 @@ Tabs.Content = ({
 	keepAlive = true,
 	children,
 }: TabsContentProps) => {
-	const { value: contextValue } = useContext(TabsContext);
+	const { value: contextValue } = useTabsContext();
 	const isVisible = value === contextValue;
 
 	if (!isVisible && !keepAlive) return null;

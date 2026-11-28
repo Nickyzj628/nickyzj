@@ -9,7 +9,9 @@ import { useMemo } from "preact/hooks";
 import { createFetcherStore } from "./fetcher";
 
 export const useAnimesStore = (queryParams?: AnimesParams) => {
-	const queryString = qs.stringify(queryParams, { addQueryPrefix: true });
+	const queryString = qs.stringify(queryParams ?? {}, {
+		addQueryPrefix: true,
+	});
 
 	const store = useMemo(() => {
 		return createFetcherStore<AnimesResp>(["/animes", queryString]);

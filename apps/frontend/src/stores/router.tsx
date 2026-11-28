@@ -59,7 +59,13 @@ const routerStore = createRouter(pathObj);
  *   console.log(params.slug);
  * }
  */
-export const useRouterStore = () => useStore(routerStore);
+export const useRouterStore = () => {
+	const route = useStore(routerStore);
+	if (!route) {
+		throw new Error("当前路径未匹配任何路由");
+	}
+	return route;
+};
 
 export type UseRouterStore = ReturnType<typeof useRouterStore>;
 

@@ -21,7 +21,7 @@ export const getImage = (path: string) => {
  * }, 2);
  */
 export const getAnimeVideoByEp = (anime: Anime, ep = 1) => {
-	const episode = anime.episodes[ep - 1];
+	const episode = anime.episodes?.[ep - 1];
 	if (!episode) {
 		return "";
 	}

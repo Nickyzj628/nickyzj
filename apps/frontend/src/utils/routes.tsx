@@ -46,7 +46,7 @@ export const routesWithIcon = routes.filter((route) => "Icon" in route);
 
 export const nanostoresRoutes = routes
 	.map((route) => route.path)
-	.reduce((acc, path) => {
+	.reduce<Record<string, string>>((acc, path) => {
 		acc[path] = path;
 		return acc;
 	}, {});

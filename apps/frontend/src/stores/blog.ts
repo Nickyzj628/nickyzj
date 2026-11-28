@@ -5,7 +5,9 @@ import { useMemo } from "preact/hooks";
 import { createFetcherStore } from "./fetcher";
 
 export const useBlogsStore = (queryParams?: BlogsParams) => {
-	const queryString = qs.stringify(queryParams, { addQueryPrefix: true });
+	const queryString = qs.stringify(queryParams ?? {}, {
+		addQueryPrefix: true,
+	});
 
 	const store = useMemo(() => {
 		return createFetcherStore<BlogsResp>(["/blogs", queryString]);

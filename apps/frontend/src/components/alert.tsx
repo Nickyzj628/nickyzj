@@ -1,6 +1,9 @@
 import type { CSSProperties } from "preact";
-import { forwardRef, type ReactNode } from "preact/compat";
-import type { MutableRef } from "preact/hooks";
+import {
+	forwardRef,
+	type ForwardedRef,
+	type ReactNode,
+} from "preact/compat";
 import { clsx } from "@/utils/string";
 
 const typeMap = {
@@ -56,7 +59,7 @@ export type AlertProps = {
  * />
  */
 const Alert = forwardRef(
-	(props: AlertProps, ref: MutableRef<HTMLDivElement>) => {
+	(props: AlertProps, ref: ForwardedRef<HTMLDivElement>) => {
 		const {
 			type = "info",
 			title,

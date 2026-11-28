@@ -33,7 +33,7 @@ const createPersistGlobalState = <T>(key: string, getInitialValue: () => T) => {
 
 		// 把状态从内存和 localStorage 中移除
 		const removeValue = () => {
-			setValue(undefined);
+			setValue(undefined as unknown as T);
 			localStorage.removeItem(key);
 		};
 

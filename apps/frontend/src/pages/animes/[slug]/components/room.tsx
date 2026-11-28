@@ -30,10 +30,15 @@ const getBadgeInfo = (message: RoomMessage) => {
 	return result;
 };
 
+type RoomProps = {
+	isHost?: boolean;
+	onChangeHost?: (isHost: boolean) => void;
+};
+
 const Room = ({
 	isHost = true,
 	onChangeHost = (isHost: boolean) => void 0,
-}) => {
+}: RoomProps) => {
 	const navigate = useNavigate();
 	const { search } = useRouterStore();
 	const { roomId } = search;

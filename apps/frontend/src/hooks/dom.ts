@@ -157,8 +157,8 @@ export const useZoom = (ref: MutableRef<HTMLElement | null>) => {
 		// 立即添加一次交互
 		element
 			.querySelectorAll("img:not(.medium-zoom-image, .no-zoom)")
-			.forEach((child: HTMLImageElement) => {
-				zoom(child);
+			.forEach((child) => {
+				zoom(child as HTMLImageElement);
 			});
 
 		// 启动观察器，持续对容器内的新图片添加缩放交互

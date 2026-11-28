@@ -11,6 +11,7 @@ import { useUserStore } from "@/stores/user";
 import { clsx } from "@/utils/string";
 
 const Header = () => {
+	const router = useRouterStore();
 	// 滚动自动收起顶栏
 	const [isHeaderVisible, toggleHeader] = useToggle(true);
 	useEffect(() => {
@@ -72,7 +73,6 @@ const Header = () => {
 						)}
 					>
 						{routesWithIcon.map(({ path, title, Icon, ...restProps }) => {
-							const router = useRouterStore();
 							const isMatched =
 								"exact" in restProps && restProps.exact
 									? router.route === path

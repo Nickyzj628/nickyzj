@@ -28,7 +28,7 @@ const CustomToaster = () => {
 				});
 
 				const isHeightInited = !!toast.height;
-				const initHeight = (el: HTMLDivElement) => {
+				const initHeight = (el: HTMLDivElement | null) => {
 					if (el && !("height" in toast)) {
 						const height = el.getBoundingClientRect().height;
 						updateHeight(toast.id, height);

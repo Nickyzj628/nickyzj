@@ -43,9 +43,9 @@ const Page = () => {
 			const textMatch = element.match(/>(.*?)<\/h\d>/);
 			return {
 				element,
-				level: Number(levelMatch[1]),
-				id: idMatch[1],
-				text: textMatch[1],
+				level: Number(levelMatch?.[1] ?? 0),
+				id: idMatch?.[1] ?? "",
+				text: textMatch?.[1] ?? "",
 			};
 		});
 		if (!headers.length) {

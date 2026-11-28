@@ -2,7 +2,7 @@ import type { ComponentProps, FC } from "preact/compat";
 import { clsx } from "@/utils/string";
 
 type Props = ComponentProps<"div"> & {
-	iconProps?: ComponentProps<"div">;
+	iconProps?: ComponentProps<"i">;
 };
 
 const Loading: FC<Props> = ({ className, iconProps, ...rest }) => {

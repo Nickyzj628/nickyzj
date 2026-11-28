@@ -58,7 +58,7 @@ const Works = () => {
 		<>
 			{groupedWorks.map(([year, works]) => (
 				<Timeline key={year} time={year}>
-					{works.map((work, i) => (
+					{(works ?? []).map((work, i) => (
 						<a key={i} href={work.href} target="_blank" rel="noopener">
 							<Figure className="aspect-3/2 w-64">
 								<Figure.Image

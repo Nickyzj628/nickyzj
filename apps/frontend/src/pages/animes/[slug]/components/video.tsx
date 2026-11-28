@@ -80,13 +80,15 @@ const Video = ({ anime, isHost = true }: Props) => {
 	 */
 
 	const loadVolume = () => {
-		videoRef.current.volume = parseFloat(
-			localStorage.getItem("volume") ?? "0.5",
-		);
+		const video = videoRef.current;
+		if (!video) return;
+		video.volume = parseFloat(localStorage.getItem("volume") ?? "0.5");
 	};
 
 	const saveVolume = () => {
-		localStorage.setItem("volume", videoRef.current.volume.toString());
+		const video = videoRef.current;
+		if (!video) return;
+		localStorage.setItem("volume", video.volume.toString());
 	};
 
 	useEffect(() => {
@@ -114,12 +116,16 @@ const Video = ({ anime, isHost = true }: Props) => {
 	};
 
 	const seekTogether = () => {
-		send("seek", videoRef.current.currentTime);
+		const video = videoRef.current;
+		if (!video) return;
+		send("seek", video.currentTime);
 	};
 
 	const rateChangeTogether = useCallback(
 		throttle(() => {
-			send("rateChange", videoRef.current.playbackRate);
+			const video = videoRef.current;
+			if (!video) return;
+			send("rateChange", video.playbackRate);
 		}),
 		[send],
 	);
@@ -127,6 +133,7 @@ const Video = ({ anime, isHost = true }: Props) => {
 	const videoSyncRequest = (payload: unknown) => {
 		const { requesterId } = payload as VideoSyncRequestPayload;
 		const video = videoRef.current;
+		if (!video) return;
 		send("videoSyncResponse", {
 			targetId: requesterId,
 			currentTime: video.currentTime,
@@ -166,7 +173,7 @@ const Video = ({ anime, isHost = true }: Props) => {
 
 	const bePlayed = async () => {
 		const video = videoRef.current;
-		if (!video.paused) {
+		if (!video || !video.paused) {
 			return;
 		}
 
@@ -180,7 +187,7 @@ const Video = ({ anime, isHost = true }: Props) => {
 
 	const bePaused = () => {
 		const video = videoRef.current;
-		if (video.paused) {
+		if (!video || video.paused) {
 			return;
 		}
 
@@ -188,8 +195,10 @@ const Video = ({ anime, isHost = true }: Props) => {
 		toast("房主暂停了视频");
 	};
 
-	const beSeeked = (time: number) => {
+	const beSeeked = (payload: unknown) => {
+		const time = payload as number;
 		const video = videoRef.current;
+		if (!video) return;
 		video.currentTime = time;
 		toast(
 			`房主将视频进度跳转到了${Math.floor(time / 60)}:${Math.floor(time % 60)
@@ -198,13 +207,16 @@ const Video = ({ anime, isHost = true }: Props) => {
 		);
 	};
 
-	const beRateChanged = (rate: number) => {
+	const beRateChanged = (payload: unknown) => {
+		const rate = payload as number;
 		const video = videoRef.current;
+		if (!video) return;
 		video.playbackRate = rate;
 		toast(`房主将播放速度调到了${rate}`);
 	};
 
-	const beEpChanged = (ep: number) => {
+	const beEpChanged = (payload: unknown) => {
+		const ep = payload as number;
 		search.ep = String(ep);
 		navigate("/animes/:slug", { search, replace: true });
 		toast(`房主切换到了第${ep}话`);
@@ -213,8 +225,9 @@ const Video = ({ anime, isHost = true }: Props) => {
 	const beVideoSynced = (payload: unknown) => {
 		const { currentTime, playbackRate, paused } = payload as VideoInfo;
 		const video = videoRef.current;
-		video.currentTime = currentTime;
-		video.playbackRate = playbackRate;
+		if (!video) return;
+		video.currentTime = currentTime ?? 0;
+		video.playbackRate = playbackRate ?? 1;
 		if (paused) {
 			bePaused();
 		} else {
