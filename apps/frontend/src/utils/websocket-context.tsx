@@ -2,7 +2,7 @@ import { createContext } from "preact";
 import type { ReactNode } from "preact/compat";
 import { useContext } from "preact/hooks";
 import { type MessageHandler, useWebSocket } from "@/hooks/use-websocket";
-import { BACKEND_PORT, BASE_URL } from "@/utils/constants";
+import { BACKEND_URL, BASE_URL } from "@/utils/constants";
 
 export type WebSocketContextType = {
 	send: (event: string, payload?: unknown) => void;
@@ -14,7 +14,7 @@ export type WebSocketContextType = {
 const WebSocketContext = createContext<WebSocketContextType | null>(null);
 
 export const WebSocketProvider = ({ children }: { children: ReactNode }) => {
-	const wsUrl = `${BASE_URL.replace("https://", "wss://").replace("http://", "ws://")}:${BACKEND_PORT}/rooms`;
+	const wsUrl = `${BASE_URL.replace("https://", "wss://").replace("http://", "ws://")}:${BACKEND_URL}/rooms`;
 	const { status, send, on, off } = useWebSocket(wsUrl);
 
 	const value: WebSocketContextType = {

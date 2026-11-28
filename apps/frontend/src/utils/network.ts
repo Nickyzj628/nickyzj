@@ -1,5 +1,5 @@
 import type { Anime } from "@nickyzj2023/shared-types";
-import { BASE_URL, WEBDAV_PORT } from "@/utils/constants";
+import { WEBDAV_URL } from "@/utils/constants";
 
 /**
  * 获取 WebDav 图片地址
@@ -8,7 +8,7 @@ import { BASE_URL, WEBDAV_PORT } from "@/utils/constants";
  * const src = getImage("/Nickyzj/Photos/Blogs/猩猩也能懂的Node.js部署教程.webp");
  */
 export const getImage = (path: string) => {
-	return `${BASE_URL}:${WEBDAV_PORT}/Nickyzj/Photos${encodeURIComponent(path)}`;
+	return `${WEBDAV_URL}/Nickyzj/Photos${encodeURIComponent(path)}`;
 };
 
 /**
@@ -25,5 +25,5 @@ export const getAnimeVideoByEp = (anime: Anime, ep = 1) => {
 	if (!episode) {
 		return "";
 	}
-	return `${BASE_URL}:${WEBDAV_PORT}/Nickyzj/Animes/${anime.season}/${encodeURIComponent(anime.title)}/${encodeURIComponent(episode)}`;
+	return `${WEBDAV_URL}/Nickyzj/Animes/${anime.season}/${encodeURIComponent(anime.title)}/${encodeURIComponent(episode)}`;
 };
