@@ -8,9 +8,8 @@ export const PORT = 3030;
 export const ALLOWED_ORIGINS = [
 	"http://localhost:5173",
 	"http://localhost:4173",
-	"https://localhost:2333",
-	"https://nickyzj.run:2333",
-	"https://nickyzj.dev",
+	// "https://localhost:2333",
+	// "https://nickyzj.run:2333",
 	"https://www.nickyzj.dev",
 ];
 
@@ -21,7 +20,7 @@ export const DEFAULT_PAGE_SIZE = 10;
 // export const WEBDAV_URL = "https://nickyzj.run:2020";
 // export const WEBDAV_URL = "https://dufs.nickyzj.dev";
 // export const WEBDAV_URL = "https://nickyzj.ddns.net";
-export const WEBDAV_URL = "https://frp-hen.com:37984";
+export const WEBDAV_URL = "https://u34529.nyat.app:36481/";
 /** WebDav 服务器本地路径 */
 export const WEBDAV_PATH = "E:/Storage";
 /** WebDav 本地文章目录 */
