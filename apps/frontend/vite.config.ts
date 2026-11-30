@@ -7,7 +7,9 @@ import { defineConfig } from "vite";
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
 	const isDev = mode === "development";
-	const outDir = isDev ? "./dist" : "D:/nginx/html";
+	// Cloudflare Pages构建时(CF_PAGES=1)输出到dist
+	// 本地生产构建输出到nginx
+	const outDir = isDev || process.env.CF_PAGES ? "./dist" : "D:/nginx/html";
 
 	return {
 		plugins: [
