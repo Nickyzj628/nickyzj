@@ -48,8 +48,8 @@ const boot = async () => {
 		port: PORT,
 		createServer: createServer,
 		serverOptions: {
-			cert: readFileSync("E:/Administrator/Documents/ssl/nickyzj.dev.crt"),
-			key: readFileSync("E:/Administrator/Documents/ssl/nickyzj.dev.key"),
+			cert: readFileSync("E:/Administrator/Documents/ssl/nickyzj.dev-chain.pem"),
+			key: readFileSync("E:/Administrator/Documents/ssl/nickyzj.dev-key.pem"),
 		},
 	});
 
