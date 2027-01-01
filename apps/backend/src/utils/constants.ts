@@ -18,9 +18,9 @@ export const DEFAULT_PAGE_SIZE = 10;
 
 /** WebDav 服务器地址 */
 // export const WEBDAV_URL = "https://nickyzj.run:2020";
-// export const WEBDAV_URL = "https://dufs.nickyzj.dev";
+export const WEBDAV_URL = "https://dufs.nickyzj.dev";
 // export const WEBDAV_URL = "https://nickyzj.ddns.net";
-export const WEBDAV_URL = "https://u34529.nyat.app:36481/";
+// export const WEBDAV_URL = "https://u34529.nyat.app:36481/";
 /** WebDav 服务器本地路径 */
 export const WEBDAV_PATH = "E:/Storage";
 /** WebDav 本地文章目录 */
