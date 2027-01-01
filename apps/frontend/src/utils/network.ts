@@ -8,7 +8,7 @@ import { WEBDAV_URL } from "@/utils/constants";
  * const src = getImage("/Nickyzj/Photos/Blogs/猩猩也能懂的Node.js部署教程.webp");
  */
 export const getImage = (path: string) => {
-	return `${WEBDAV_URL}/Nickyzj/Photos${encodeURIComponent(path)}`;
+	return `${WEBDAV_URL}/Nickyzj/Photos${path}`;
 };
 
 /**
@@ -25,5 +25,5 @@ export const getAnimeVideoByEp = (anime: Anime, ep = 1) => {
 	if (!episode) {
 		return "";
 	}
-	return `${WEBDAV_URL}/Nickyzj/Animes/${anime.season}/${encodeURIComponent(anime.title)}/${encodeURIComponent(episode)}`;
+	return `${WEBDAV_URL}/Nickyzj/Animes/${anime.season}/${anime.title}/${episode}`;
 };

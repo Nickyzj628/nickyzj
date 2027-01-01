@@ -73,7 +73,7 @@ const RecentAnimes = () => {
 							>
 								<Figure className="max-w-36 aspect-2/3">
 									<Figure.Image
-										src={`/animes/${anime.title}.webp`}
+										src={`/Animes/${anime.title}.webp`}
 										alt={anime.title}
 									/>
 									<Figcaption>
